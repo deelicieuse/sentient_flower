@@ -24,3 +24,11 @@ while not answer:
 print(f"Oh, well this way then, Apprentice {name}. Do be careful with your Master's flower. It is very delicate and requires a lot of care.")
 
 print(f"You approach the flower. It's a simple rose. Akin to what you'd see in a simple garden, but this one is special.\n However, that is the problem. It is not supposed to be like this.\nYou realize you Master's task is not as simple as it seems. You must take care of the flower and ensure it blooms properly.")
+
+while turns > 0 and status != "bloomed":
+    print(f"\n--- [Turns Left: {turns} | Flower Status: {status.upper()}] ---")
+
+    action = input("What should I say?\n")
+
+    turns -= 1
+print("The sun is setting. It's time to return to your Master")
