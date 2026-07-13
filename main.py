@@ -1,3 +1,5 @@
+from textblob import TextBlob
+
 trust = 0
 turns = 10
 status = "closed"
@@ -30,5 +32,17 @@ while turns > 0 and status != "bloomed":
 
     action = input("What should I say?\n")
 
+    analysis = TextBlob(action)
+    sentiment = analysis.sentiment.polarity
+
+    if sentiment > 0.1:
+        trust += 1
+        print("The flower seems to respond positively to your words. Trust increased!")
+    elif sentiment < -0.1:
+        trust -= 1
+        print("The flower seems to respond negatively to your words. Trust decreased!")
+    else:
+        print("The flower seems indifferent to your words. Trust remains the same.")
+        
     turns -= 1
 print("The sun is setting. It's time to return to your Master")
