@@ -46,3 +46,19 @@ while turns > 0 and status != "bloomed":
         
     turns -= 1
 print("The sun is setting. It's time to return to your Master")
+
+if trust <= 0:
+    status = "withered"
+elif 1 <= trust <= 3:
+    status = "curious"
+elif 4 <= trust <= 6:
+    status = "warming"
+else:
+    status = "bloomed"
+
+if status == "bloomed":
+    print(f"Congratulations, Apprentice {name}! Your Master's flower has bloomed beautifully. Your Master's trust in you has grown immensely.")
+elif status == "withered":
+    print(f"Unfortunately, Apprentice {name}, your Master's flower has withered."
+else:
+    print("Well. At least there's some progress.")
